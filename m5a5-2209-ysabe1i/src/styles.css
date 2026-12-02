@@ -1,0 +1,237 @@
+/* src/styles.css — HAUnted Sightings: Silent Hill–inspired dread */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Crimson+Text:ital@0;1&display=swap');
+
+:root {
+  --bg: #0a0505;
+  --surface: #150a0a;
+  --surface-2: #1f0d0d;
+  --blood: #8a0f0f;
+  --blood-bright: #c41414;
+  --text: #e8dcd2;
+  --text-dim: #8f7a72;
+  --border: #331414;
+  --danger: #ff3b3b;
+  --radius: 2px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(138,15,15,0.25) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 100%, rgba(138,15,15,0.15) 0%, transparent 55%);
+  font-family: "Crimson Text", Georgia, serif;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2.5rem 1rem 3rem;
+}
+
+.app__header h1 {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 2.8rem;
+  letter-spacing: 0.25em;
+  text-align: center;
+  margin: 0 0 0.5rem;
+  color: var(--text);
+  text-transform: uppercase;
+}
+
+.app__header h1 span {
+  color: var(--blood-bright);
+}
+
+.app__header::after {
+  content: "";
+  display: block;
+  width: 40%;
+  height: 1px;
+  margin: 1.25rem auto 2rem;
+  background: linear-gradient(90deg, transparent, var(--blood), transparent);
+}
+
+/* --- filter --- */
+
+.filter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  font-family: "Cinzel", serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.filter label {
+  color: var(--text-dim);
+}
+
+.filter select {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--blood);
+  border-radius: var(--radius);
+  padding: 0.4rem 0.8rem;
+  font-family: inherit;
+}
+
+/* --- states --- */
+
+[data-testid="loading"],
+[data-testid="error"],
+[data-testid="empty"] {
+  padding: 3rem 1rem;
+  text-align: center;
+  border-radius: var(--radius);
+  margin: 1.5rem 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-style: italic;
+  color: var(--text-dim);
+}
+
+[data-testid="loading"] { border-left: 2px solid var(--blood); }
+[data-testid="error"] {
+  color: var(--danger);
+  border-color: var(--danger);
+  background: rgba(255,59,59,0.06);
+  font-style: normal;
+  letter-spacing: 0.02em;
+}
+[data-testid="empty"] { border-left: 2px solid var(--border); }
+
+/* --- sighting list & cards --- */
+
+.sighting-list {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.sighting-card {
+  background: linear-gradient(160deg, var(--surface), var(--surface-2));
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blood);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.sighting-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--blood-bright);
+  box-shadow: 0 8px 24px rgba(196, 20, 20, 0.25);
+}
+
+.sighting-card h3 {
+  margin: 0 0 0.5rem;
+  font-family: "Cinzel", serif;
+  font-weight: 500;
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  color: var(--text);
+}
+
+.sighting-card__description {
+  color: var(--text-dim);
+  font-style: italic;
+  margin: 0 0 0.75rem;
+  line-height: 1.5;
+}
+
+.sighting-card__spookiness,
+.sighting-card__reporter {
+  font-family: "Cinzel", serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--blood-bright);
+  margin: 0.3rem 0;
+}
+
+/* --- form --- */
+
+form[data-testid="new-sighting-form"] {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--blood);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+form[data-testid="new-sighting-form"] label {
+  font-family: "Cinzel", serif;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+form[data-testid="new-sighting-form"] input,
+form[data-testid="new-sighting-form"] select,
+form[data-testid="new-sighting-form"] textarea {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  padding: 0.55rem 0.65rem;
+  font-family: "Crimson Text", serif;
+  font-size: 1rem;
+}
+
+form[data-testid="new-sighting-form"] textarea {
+  min-height: 4rem;
+  resize: vertical;
+}
+
+form[data-testid="new-sighting-form"] [role="alert"] {
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+form[data-testid="new-sighting-form"] button {
+  font-family: "Cinzel", serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  background: var(--blood);
+  color: var(--text);
+  border: 1px solid var(--blood-bright);
+  border-radius: var(--radius);
+  padding: 0.7rem 1.5rem;
+  cursor: pointer;
+  align-self: center;
+}
+
+form[data-testid="new-sighting-form"] button:hover {
+  background: var(--blood-bright);
+}
+
+/* --- responsive --- */
+
+@media (min-width: 640px) {
+  .sighting-list { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 374px) {
+  .app { padding: 1.5rem 0.75rem 2rem; }
+  .app__header h1 { font-size: 2rem; letter-spacing: 0.15em; }
+}

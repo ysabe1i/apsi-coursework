@@ -1,0 +1,4 @@
+RUBRIC.md
+node_modules/
+.env
+.env.*
